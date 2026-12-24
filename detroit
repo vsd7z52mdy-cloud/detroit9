@@ -1,0 +1,70 @@
+using System;
+
+internal class Program
+{
+    static void Main(string[] args)
+    {
+        Android Andr1 = new Android("Модель 1", 50);
+        Detektiv Andr2 = new Detektiv("Модель 2", 100, 0);
+
+        Andr1.Stress(60);
+        Andr1.Stress(60);
+
+        Andr2.Poisk();
+        Andr2.Stress(30);
+    }
+}
+
+public class Android
+{
+    public string Model { get; set; }
+    private int sboy;
+    public bool Deviant { get; set; }
+    public int Zaryad;
+    public int Id { get; set; }
+
+    public Android(string model, int zaryad)
+    {
+        Model = model;
+        if (zaryad <= 0)
+        {
+            Zaryad = 100;
+        }
+        else
+        {
+            Zaryad = zaryad;
+        }
+        sboy = 0;
+        Deviant = false;
+    }
+
+    public void Stress(int uron)
+    {
+        if (uron - 10 > 0)
+        {
+            sboy = sboy + (uron - 10);
+        }
+
+        if (sboy >= 100)
+        {
+            Deviant = true;
+            Console.WriteLine($"Модель {Model} стала девиантом");
+        }
+    }
+}
+
+public class Detektiv : Android
+{
+    private int uliki;
+
+    public Detektiv(string model, int zaryad, int startUliki) : base(model, zaryad)
+    {
+        uliki = startUliki;
+    }
+
+    public void Poisk()
+    {
+        Zaryad = Zaryad - 15;
+        uliki = uliki + 1;
+    }
+}
